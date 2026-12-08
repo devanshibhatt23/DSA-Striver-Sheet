@@ -14,10 +14,14 @@ vector<vector<int>> flyod_warshall(int n, vector<vector<int>> &edges) {
     for(int via=0; via<n; via++) {
         for(int i=0; i<n; i++) {
             for(int j=0; j<n; j++) {
-                dis[i][j] = min(dis[i][j], dis[i][via] + dis[via][j]);
+                if(dis[i][via] != INT_MAX && dis[via][j] != INT_MAX) {
+                    dis[i][j] = min(dis[i][j], dis[i][via] + dis[via][j]);
+                }
             }
         }
     }
 
     for(int i=0; i<n; i++) if(dis[i][i] < 0) return {{-1}};
+
+    return dis;
 }

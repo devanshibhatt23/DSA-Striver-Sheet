@@ -12,8 +12,8 @@ vector<int> dijkshtra_algo(vector<vector<pair<int,int>>> &adj_list, int src) {
     dis[src] = 0; 
 
     while(!pq.empty()) {
-        int i = pq.top().first;
-        int distance = pq.top().second;
+        int distance = pq.top().first;
+        int i = pq.top().second;
         pq.pop();
 
         for(auto it : adj_list[i]) {
