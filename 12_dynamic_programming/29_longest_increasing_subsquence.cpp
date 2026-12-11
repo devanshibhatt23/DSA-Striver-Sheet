@@ -71,6 +71,21 @@ public:
         // vector<vector<int>> dp(n, vector<int> (n+1,-1));
         // return memoization(0,-1,nums,dp);
 
-        return tabulation(nums);
+        // return tabulation(nums);
+
+        vector<int> dp(n,1);
+        int ans = 0;
+
+        for(int i=0; i<n; i++) {
+            for(int j=0; j<i; j++) {
+                if(nums[j] < nums[i] && dp[j]+1 > dp[i]) {
+                    dp[i] = dp[j] + 1;
+                }
+            }
+            
+            ans = max(ans,dp[i]);
+        }
+
+        return ans;
     }
 };
